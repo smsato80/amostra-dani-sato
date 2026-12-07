@@ -1,7 +1,7 @@
 # AUDITORIA · Amostra Dani Sato Hipnoterapia (ST-041)
 
 Data: 07/12/2026 · URL: https://smsato80.github.io/amostra-dani-sato/
-Repo: smsato80/amostra-dani-sato · SHA-256 do HTML servido = local validado: ccf27c90526d62873c5833aeb5a2852ebdd8805cacd1b67e732b8da9484eabd5
+Repo: smsato80/amostra-dani-sato · SHA-256 do HTML servido = local validado (v2, commit f68b4b9): 316b5c584bbfefd421e4ef5a173a0577a8273d7d59cc2daffef2d899338f2d48 · SHA da v1: ccf27c90526d62873c5833aeb5a2852ebdd8805cacd1b67e732b8da9484eabd5
 Status: amostra construída por ordem do Minoru na conversa principal. NENHUM contato com ela. Aguardando aprovação dele.
 
 ## Idioma da página
@@ -53,3 +53,28 @@ Split reveal palavra por palavra no título (frase dela), marquee de serviços, 
 ## Canais públicos registrados (sem uso)
 - Instagram: https://www.instagram.com/danisato_hipnoterapia (único canal público confirmado)
 - WhatsApp: não localizado · E-mail: não localizado · Site próprio: não localizado (verificado: sem site funcional completo; a construção foi liberada por isso)
+
+## Rodada de melhoria v2 (07/12/2026, feedback do Minoru + adição das 15:26)
+
+Feedback dele sobre a v1: o texto sobre a imagem ficou sem contraste e ilegível; o design precisava subir pra premium, mais impactante, com mais efeito. Adição posterior dele: abertura cinematográfica contemplativa de ~3,5s no estilo da abertura do blog O Peso do Silêncio (padrão Demo 3 do ministério), traduzida pro contexto dela: respiração e luz que acalma, descida suave, resolvendo no nome e na frase dela.
+
+### O que mudou
+- CONTRASTE (a correção obrigatória): véu do hero refeito e MEDIDO. Gradiente novo (0,66 / 0,46 / 0,70 / 0,95 de alfa) + radial atrás do bloco de texto + camada plana extra de 0,34 só no mobile (onde a foto clareia no meio) + sombras de texto reforçadas + cor do selo clareada pra #f4e7c3. Citação: véu mais forte + a frase dela agora senta num painel de VIDRO sobre a foto (C4 da caixa), contraste folgado. Painel do álbum: gradiente de base em 0,90. Nenhum texto sobre imagem ficou sem véu medido.
+- ABERTURA CINEMATOGRÁFICA (~3,5s): tela verde-noite, um halo dourado que RESPIRA num ciclo lento de 3,4s (escala e opacidade), o conteúdo desce suave alguns pixels (descida pro transe leve), o nome dela emerge do borrão (blur 10px → 0), depois "Hipnoterapia", a linha dourada e a frase dela, e a cortina sobe revelando o hero com o título entrando em seguida. Dispensa: toque, clique, rolagem ou tecla encerram na hora (saída rápida de 0,38s). Visita repetida NÃO mostra: flag em localStorage (chave daniAberturaVista, lida por script no head antes da pintura, classe sem-abertura). Sem JS: a animação CSS aberturaSome esconde a camada aos 5s. Reduced-motion: abertura não existe.
+- REDESIGN PREMIUM (estrutura e fatos intactos): Zoom de Cena no hero (trecho fixo de 165vh, a foto aproxima de 1 para 1,30 com amortecimento enquanto o texto sobe e o véu aprofunda), Céu Vivo (poeira dourada calma subindo em canvas no hero, 42 partículas no desktop e 18 no celular, pausa fora da tela), Datilógrafo girando os atendimentos dela (só frases que já estavam na página, com cursor piscando e aria-label na principal), Texto em Curva (selo circular girando devagar no canto do hero, palavras que já existiam na página), Botão Ímã nos dois CTAs principais (só mouse, raio curto, volta elástica), Cards à Deriva (dois mini-cards de vidro com os números reais dela flutuando sobre a foto no desktop; no celular viram fileira no fluxo), Faixa de Prova (os números 5+ / 4.842 / 575 viraram um cartão escuro com números dourados SOBREPOSTO à base do hero; o marquee desceu pra logo depois do cartão), Álbum Vivo nos Feedbacks (mosaico assimétrico: foto de velas grande + foto da sala + cartão sólido; clique abre LIGHTBOX nativo com a legenda que já existia na página), Vidro sobre Foto na citação, kickers com filete dourado, sombra editorial deslocada na foto do Sobre, hovers que respiram (curva cubic-bezier própria) em credenciais e chips, brilho ambiente na seção Temas, favicon vazio pra matar o 404 de favicon.ico.
+- Fotos: as mesmas 4 ilustrativas da v1, marcadas como ilustrativas do mesmo jeito. Selo de demonstração mantido, palavra por palavra.
+
+### Itens protegidos e diff de texto
+Protegidos declarados antes de mexer: todos os textos visíveis da v1, os números (5+, 4.842, 575), as 4 fotos e o selo. Extração automática de texto visível (v1 × v2): NENHUMA linha da v1 foi perdida ou alterada; linhas novas = só 2, ambas ornamento montado com palavras que já existiam na página (o nome dela isolado na abertura e o texto do selo em curva, em caixa alta, aria-hidden). A frase da abertura é a frase do hero, idêntica. Grep de travessão no HTML final: 0.
+
+### Validação v2 (sobre a cópia local; SHA servido conferido depois = idêntico)
+- SHA-256 servido (curl, após o Pages reconstruir) = local: 316b5c584bbfefd421e4ef5a173a0577a8273d7d59cc2daffef2d899338f2d48 (commit f68b4b9).
+- CONTRASTE MEDIDO (sonda em canvas compondo foto + véus reais e calculando luminância média atrás de cada texto; razão contra a cor do texto): hero título 6,63 (1280) / 6,80 (390) / 7,06 (360) — na v1 o mobile media 2,80; subtítulo 16,34 / 8,54 / 7,63; selo 4,80 / 6,46 / 6,92; citação 14,88 / 15,18 / 14,81. Tudo acima de 4,5 nas três larguras.
+- ABERTURA: primeira visita (perfil limpo) aparece e sai sozinha aos ~3,5s nas duas larguras (elemento removido do DOM + flag gravada, medido); dispensa por pointerdown medida (some em ~0,5s e grava a flag); visita repetida: elemento removido na hora e hero direto (captura hero-visita2 no arnês). Capturas da abertura: auditoria/abertura-390-respira.png (luz respirando, nome emergindo do borrão), auditoria/abertura-390-frase.png (frase resolvida, cortina começando a subir), auditoria/abertura-1280.png.
+- Teste do salto (página nova, salto direto ao fim + rede de 7s): 0 elementos presos em 1280, 390 e 360. Rolagem gradual completa: 0 presos nas três.
+- Overflow horizontal real (excluídos os elementos recortados por contêiner overflow hidden, como a trilha do marquee): 0px nas três larguras; scrollWidth = largura da tela nas três.
+- Cabeçalho fixo: fundo computado rgba(44, 54, 42, 0.97); elementFromPoint na faixa do cabeçalho retorna o próprio header nas três larguras.
+- Contadores terminam exatos: 5, 4.842, 575 (rolagem gradual e salto).
+- Render sem JS (390, captura auditoria/sem-js-390.png): página inteira legível, abertura some pela rede CSS, nenhum conteúdo escondido.
+- Capturas de página inteira OLHADAS uma a uma (topo, meio e fim) em 1280, 390 e 360 + detalhes hero-1280, hero-390, citacao-390, album-390: pasta auditoria/.
+- Erros de console: só o ERR_TUNNEL_CONNECTION_FAILED do Google Fonts (limitação conhecida do túnel desta VM); o 404 de favicon da v1 sumiu. NÃO VERIFICADO (mesma limitação da v1): render direto da URL pública no navegador headless desta VM; a prova no ar é a identidade de SHA-256 entre os bytes servidos via curl e a cópia local validada nas capturas.
